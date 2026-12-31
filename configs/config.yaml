@@ -1,0 +1,32 @@
+seed: 42
+data:
+  num_frames: 16
+  img_size: 224
+  face_margin: 0.20
+  min_valid_faces: 4
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  num_workers: 4
+model:
+  backbone: efficientnet_b0
+  pretrained: true
+  temporal_head: bilstm_attention
+  hidden_dim: 256
+  num_layers: 2
+  dropout: 0.3
+  freeze_backbone_epochs: 2
+training:
+  epochs: 20
+  batch_size: 8
+  backbone_lr: 1.0e-4
+  head_lr: 1.0e-3
+  weight_decay: 1.0e-4
+  aux_frame_loss_weight: 0.3
+  grad_clip_norm: 1.0
+  early_stopping_patience: 5
+  use_focal_loss: false
+inference:
+  threshold: 0.5
+  top_k_gradcam: 3
+  onnx_opset: 17
